@@ -1,0 +1,43 @@
+# Olist E-commerce Analytics
+
+End-to-end analysis of the Brazilian Olist e-commerce dataset (Sep 2016 to Oct 2018)
+using SQL, Python and Power BI.
+
+Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
+
+## Business questions
+1. How have revenue and orders changed over time?
+2. Which categories and states earn the most?
+3. Who are the best customers, and how many buy again?
+4. How often are deliveries late, and does it hurt reviews?
+5. Which sellers perform best and worst?
+
+## Definitions
+- Revenue = sum of item price for delivered orders (excludes freight)
+- Late delivery = delivered after the estimated delivery date
+- Valid delivery = status `delivered` with a delivery date (96,470 orders)
+
+## Key findings so far
+1. Data covers Sep 2016 to Oct 2018. 2016 and late 2018 are incomplete.
+2. 99,441 orders from 96,096 unique customers, so repeat purchases are rare (about 3.4% of orders).
+3. 97% of orders are delivered.
+4. Revenue grew about 8x from Jan 2017 to Jan 2018, with a Black Friday peak in Nov 2017.
+5. Revenue is spread across categories: the top 7 make up about half, and no category exceeds 9.3%.
+6. São Paulo accounts for about 38% of revenue, and the top 3 states for about 63%.
+7. Average delivery takes 12.6 days against a promised 23.7 days, and 8.1% of valid deliveries are late.
+8. Late orders average a 2.57 review score versus 4.29 for on-time orders.
+
+## Data cleaning log
+1. Converted 5 order timestamp columns from text to datetime.
+2. Defined a valid delivery as `delivered` with a delivery date (96,470 orders); 14 inconsistent orders excluded.
+3. Created `delivery_days`, `promised_days` and `is_late`.
+4. Removed 551 duplicate reviews, keeping the latest per order (98,673 rows).
+5. Reduced geolocation from 1,000,163 rows to 19,015 unique zip prefixes.
+6. Added English category names; 610 products have no category (`unknown`) and 2 categories are untranslated.
+7. Aggregated payments to one row per order (99,440 rows) and kept the per-payment table.
+8. Found 278 customers and 7 sellers with zip codes missing from the geo table; they are kept but won't appear on maps.
+
+## Project structure
+- `sql/`: core SQL queries
+- `notebooks/`: exploration, SQL basics and cleaning
+- `data/clean/`: cleaned tables used for analysis and Power BI
