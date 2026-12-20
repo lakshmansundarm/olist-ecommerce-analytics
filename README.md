@@ -13,12 +13,13 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 5. Which sellers perform best and worst?
 
 ## Definitions
-16. Late delivery is associated with a 1.73-point lower review score (95% CI 1.69 to 1.77, p < 0.001, Cohen's d = 1.45).
-17. The gap holds in each of the five largest states (1.4 to 2.1 points), so geography does not explain it.
+- Revenue = sum of item price for delivered orders (excludes freight)
+- Late delivery = delivered after the estimated delivery date
 - Valid delivery = status `delivered` with a delivery date (96,470 orders)
 - Repeat customer = a `customer_unique_id` with more than one delivered order
 - Cohort = customers grouped by the month of their first delivered order
 - Month-N retention = share of a cohort that bought again N calendar months after their first purchase month
+- Reliable seller sample = a seller with 30 or more valid delivered orders (627 sellers)
 
 ## Key findings so far
 1. Data covers Sep 2016 to Oct 2018. 2016 and late 2018 are incomplete.
@@ -36,6 +37,12 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 13. Repeat customers spend about 1.9x more per customer than one-time customers.
 14. Month-1 retention averages about 0.5%, and later months stay near 0.2% to 0.3%, so there is no habit-forming retention curve.
 15. The Black Friday 2017 cohort (7,060 new customers) retained about the same as other cohorts, so the acquisition spike did not bring better loyalty.
+16. Late delivery is associated with a 1.73-point lower review score (95% CI 1.69 to 1.77, p < 0.001, Cohen's d = 1.45).
+17. The gap holds in each of the five largest states (1.4 to 2.1 points), so geography does not explain it.
+18. Seller revenue is concentrated: the top 10 sellers earn 13.3% of revenue, the top 100 earn 45.5%, and the top 300 (about 10% of sellers) earn 67.3%.
+19. 841 of 2,970 sellers (28%) have only 1 or 2 orders. The 627 sellers with 30+ orders are 21% of sellers but 77.1% of revenue, so only these are ranked.
+20. The 10 worst-rated reliable sellers (reviews 2.39 to 3.34) are late about 21% of the time on average, against 8.1% overall, but together they bring only about 0.8% of revenue.
+21. Size does not mean quality: the top 10 sellers by revenue average about 4.1 stars, below the median seller (4.28). One of them has a 3.50 review and 22-day average delivery.
 
 ## Data cleaning log
 1. Converted 5 order timestamp columns from text to datetime.
@@ -49,9 +56,10 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 
 ## Project structure
 - `sql/`: core SQL queries
-- `notebooks/`: exploration, SQL basics, cleaning, EDA, RFM and cohorts
+- `notebooks/`: exploration, SQL basics, cleaning, EDA, RFM, cohorts, hypothesis test and seller scorecard
 - `data/clean/`: cleaned tables used for analysis and Power BI
 - `reports/`: charts and insight outputs
+- `powerbi/`: Power BI dashboard file
 
 ## Exploratory charts
 ![Monthly revenue](reports/01_monthly_revenue.png)
@@ -60,12 +68,13 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 ![Review scores late vs on time](reports/04_reviews_late_vs_ontime.png)
 ![RFM segments](reports/05_rfm_segments.png)
 ![Cohort retention](reports/06_cohort_retention.png)
+![Seller scorecard](reports/07_seller_scorecard.png)
 
 ## Project status
 - [x] Data exploration, SQL and cleaning
 - [x] Exploratory charts
 - [x] RFM segmentation
 - [x] Cohort retention
-- [ ] Hypothesis test: late delivery vs. review score
-- [ ] Seller scorecard
+- [x] Hypothesis test: late delivery vs. review score
+- [x] Seller scorecard
 - [ ] Power BI dashboard
