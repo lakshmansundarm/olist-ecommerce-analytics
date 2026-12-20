@@ -19,13 +19,14 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 
 ## Key findings so far
 1. Data covers Sep 2016 to Oct 2018. 2016 and late 2018 are incomplete.
-2. 99,441 orders from 96,096 unique customers, so repeat purchases are rare (about 3.4% of orders).
+2. 99,441 orders came from 96,096 unique customers, so repeat purchasing is rare (orders from returning customers are about 3.4% of all orders).
 3. 97% of orders are delivered.
-4. Revenue grew about 8x from Jan 2017 to Jan 2018, with a Black Friday peak in Nov 2017.
+4. Revenue grew about 8x from Jan 2017 to Jan 2018, with a Black Friday peak in Nov 2017, then flattened in 2018.
 5. Revenue is spread across categories: the top 7 make up about half, and no category exceeds 9.3%.
 6. São Paulo accounts for about 38% of revenue, and the top 3 states for about 63%.
 7. Average delivery takes 12.6 days against a promised 23.7 days, and 8.1% of valid deliveries are late.
 8. Late orders average a 2.57 review score versus 4.29 for on-time orders.
+9. About 46% of late orders get a 1-star review, while about 62% of on-time orders get 5 stars.
 
 ## Data cleaning log
 1. Converted 5 order timestamp columns from text to datetime.
@@ -39,5 +40,20 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 
 ## Project structure
 - `sql/`: core SQL queries
-- `notebooks/`: exploration, SQL basics and cleaning
+- `notebooks/`: exploration, SQL basics, cleaning and EDA
 - `data/clean/`: cleaned tables used for analysis and Power BI
+- `reports/`: charts and insight outputs
+
+## Exploratory charts
+![Monthly revenue](reports/01_monthly_revenue.png)
+![Top categories](reports/02_top_categories.png)
+![Actual vs promised delivery](reports/03_delivery_vs_promised.png)
+![Review scores late vs on time](reports/04_reviews_late_vs_ontime.png)
+
+## Project status
+- [x] Data exploration, SQL and cleaning
+- [x] Exploratory charts
+- [ ] RFM segmentation and cohort retention
+- [ ] Hypothesis test: late delivery vs. review score
+- [ ] Seller scorecard
+- [ ] Power BI dashboard
