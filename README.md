@@ -43,6 +43,7 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 19. 841 of 2,970 sellers (28%) have only 1 or 2 orders. The 627 sellers with 30+ orders are 21% of sellers but 77.1% of revenue, so only these are ranked.
 20. The 10 worst-rated reliable sellers (reviews 2.39 to 3.34) are late about 21% of the time on average, against 8.1% overall, but together they bring only about 0.8% of revenue.
 21. Size does not mean quality: the top 10 sellers by revenue average about 4.1 stars, below the median seller (4.28). One of them has a 3.50 review and 22-day average delivery.
+22. Across the 627 reliable sellers, late rate and average review have a moderate negative correlation (r = -0.51), so lateness explains roughly a quarter of the variation in seller ratings.
 
 ## Data cleaning log
 1. Converted 5 order timestamp columns from text to datetime.
