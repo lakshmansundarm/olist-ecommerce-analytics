@@ -16,6 +16,7 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 - Revenue = sum of item price for delivered orders (excludes freight)
 - Late delivery = delivered after the estimated delivery date
 - Valid delivery = status `delivered` with a delivery date (96,470 orders)
+- Repeat customer = a `customer_unique_id` with more than one delivered order
 
 ## Key findings so far
 1. Data covers Sep 2016 to Oct 2018. 2016 and late 2018 are incomplete.
@@ -27,6 +28,10 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 7. Average delivery takes 12.6 days against a promised 23.7 days, and 8.1% of valid deliveries are late.
 8. Late orders average a 2.57 review score versus 4.29 for on-time orders.
 9. About 46% of late orders get a 1-star review, while about 62% of on-time orders get 5 stars.
+10. The exact repeat-customer rate is 3.00% (2,801 of 93,358 customers with a delivered order).
+11. Repeat customers account for only about 5.5% of revenue.
+12. One-time big spenders (top 40% by spend) are about 30% of customers and about 58% of revenue.
+13. Repeat customers spend about 1.9x more per customer than one-time customers.
 
 ## Data cleaning log
 1. Converted 5 order timestamp columns from text to datetime.
@@ -40,7 +45,7 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 
 ## Project structure
 - `sql/`: core SQL queries
-- `notebooks/`: exploration, SQL basics, cleaning and EDA
+- `notebooks/`: exploration, SQL basics, cleaning, EDA and RFM
 - `data/clean/`: cleaned tables used for analysis and Power BI
 - `reports/`: charts and insight outputs
 
@@ -49,11 +54,13 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 ![Top categories](reports/02_top_categories.png)
 ![Actual vs promised delivery](reports/03_delivery_vs_promised.png)
 ![Review scores late vs on time](reports/04_reviews_late_vs_ontime.png)
+![RFM segments](reports/05_rfm_segments.png)
 
 ## Project status
 - [x] Data exploration, SQL and cleaning
 - [x] Exploratory charts
-- [ ] RFM segmentation and cohort retention
+- [x] RFM segmentation
+- [ ] Cohort retention
 - [ ] Hypothesis test: late delivery vs. review score
 - [ ] Seller scorecard
 - [ ] Power BI dashboard
