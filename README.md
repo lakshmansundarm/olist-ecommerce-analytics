@@ -17,6 +17,8 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 - Late delivery = delivered after the estimated delivery date
 - Valid delivery = status `delivered` with a delivery date (96,470 orders)
 - Repeat customer = a `customer_unique_id` with more than one delivered order
+- Cohort = customers grouped by the month of their first delivered order
+- Month-N retention = share of a cohort that bought again N calendar months after their first purchase month
 
 ## Key findings so far
 1. Data covers Sep 2016 to Oct 2018. 2016 and late 2018 are incomplete.
@@ -32,6 +34,8 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 11. Repeat customers account for only about 5.5% of revenue.
 12. One-time big spenders (top 40% by spend) are about 30% of customers and about 58% of revenue.
 13. Repeat customers spend about 1.9x more per customer than one-time customers.
+14. Month-1 retention averages about 0.5%, and later months stay near 0.2% to 0.3%, so there is no habit-forming retention curve.
+15. The Black Friday 2017 cohort (7,060 new customers) retained about the same as other cohorts, so the acquisition spike did not bring better loyalty.
 
 ## Data cleaning log
 1. Converted 5 order timestamp columns from text to datetime.
@@ -45,7 +49,7 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 
 ## Project structure
 - `sql/`: core SQL queries
-- `notebooks/`: exploration, SQL basics, cleaning, EDA and RFM
+- `notebooks/`: exploration, SQL basics, cleaning, EDA, RFM and cohorts
 - `data/clean/`: cleaned tables used for analysis and Power BI
 - `reports/`: charts and insight outputs
 
@@ -55,12 +59,13 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 ![Actual vs promised delivery](reports/03_delivery_vs_promised.png)
 ![Review scores late vs on time](reports/04_reviews_late_vs_ontime.png)
 ![RFM segments](reports/05_rfm_segments.png)
+![Cohort retention](reports/06_cohort_retention.png)
 
 ## Project status
 - [x] Data exploration, SQL and cleaning
 - [x] Exploratory charts
 - [x] RFM segmentation
-- [ ] Cohort retention
+- [x] Cohort retention
 - [ ] Hypothesis test: late delivery vs. review score
 - [ ] Seller scorecard
 - [ ] Power BI dashboard
