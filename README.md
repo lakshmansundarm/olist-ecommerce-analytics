@@ -21,7 +21,7 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 - Month-N retention = share of a cohort that bought again N calendar months after their first purchase month
 - Reliable seller sample = a seller with 30 or more valid delivered orders (627 sellers)
 
-## Key findings so far
+## Key findings
 1. Data covers Sep 2016 to Oct 2018. 2016 and late 2018 are incomplete.
 2. 99,441 orders came from 96,096 unique customers, so repeat purchasing is rare (orders from returning customers are about 3.4% of all orders).
 3. 97% of orders are delivered.
@@ -44,6 +44,27 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 20. The 10 worst-rated reliable sellers (reviews 2.39 to 3.34) are late about 21% of the time on average, against 8.1% overall, but together they bring only about 0.8% of revenue.
 21. Size does not mean quality: the top 10 sellers by revenue average about 4.1 stars, below the median seller (4.28). One of them has a 3.50 review and 22-day average delivery.
 22. Across the 627 reliable sellers, late rate and average review have a moderate negative correlation (r = -0.51), so lateness explains roughly a quarter of the variation in seller ratings.
+23. The late-delivery rate was 6.6% in 2017 and 9.4% in Jan to Aug 2018.
+24. By month, late deliveries peaked at 21.4% in March 2018. A smaller peak of 14.3% came in November 2017, the month with the most orders. The low was 5.3% in April 2018. The data does not show the causes.
+25. Among the 10 states with the most orders, late rates are highest in BA (14.0%), RJ (13.5%) and ES (12.2%) and lowest in PR (5.0%), MG (5.6%) and SP (5.9%).
+26. The average reliable seller is late 7.8% of the time, close to the platform's 8.1%, so lateness is concentrated in a minority of sellers.
+
+## Power BI dashboard
+Four pages, built on a star-schema model with a Date table, nine relationships and 16 DAX measures (revenue, delivered orders, late-delivery %, average review, delivery and promised days, repeat-customer rate, segment shares and seller metrics).
+
+| Page | What it shows |
+|---|---|
+| Sales | Revenue, orders, late % and review cards; monthly revenue; top 10 categories and states; year and state slicers |
+| Delivery | Actual vs. promised days; review score for late vs. on-time orders; late % by month and by state |
+| Customers | Repeat-customer rate; RFM segments by share of customers and revenue; one-time vs. repeat; lifetime spend by segment |
+| Sellers | Reliable-seller metrics; late rate vs. review scatter; top 10 sellers by revenue |
+
+![Sales page](reports/dashboard_1_sales.png)
+![Delivery page](reports/dashboard_2_delivery.png)
+![Customers page](reports/dashboard_3_customers.png)
+![Sellers page](reports/dashboard_4_sellers.png)
+
+Notes: the Customers page is built on the RFM table, which the year and state slicers do not filter, so it has no slicers. The Sellers page uses scorecard totals across all years and is limited to sellers with 30 or more orders.
 
 ## Data cleaning log
 1. Converted 5 order timestamp columns from text to datetime.
@@ -59,7 +80,7 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 - `sql/`: core SQL queries
 - `notebooks/`: exploration, SQL basics, cleaning, EDA, RFM, cohorts, hypothesis test and seller scorecard
 - `data/clean/`: cleaned tables used for analysis and Power BI
-- `reports/`: charts and insight outputs
+- `reports/`: charts and dashboard screenshots
 - `powerbi/`: Power BI dashboard file
 
 ## Exploratory charts
@@ -78,4 +99,4 @@ Dataset: Kaggle, "Brazilian E-Commerce Public Dataset by Olist"
 - [x] Cohort retention
 - [x] Hypothesis test: late delivery vs. review score
 - [x] Seller scorecard
-- [ ] Power BI dashboard
+- [x] Power BI dashboard
